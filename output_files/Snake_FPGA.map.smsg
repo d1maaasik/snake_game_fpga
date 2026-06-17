@@ -1,3 +1,0 @@
-Warning (10268): Verilog HDL information at top.sv(205): always construct contains both blocking and non-blocking assignments
-Info (10281): Verilog HDL Declaration information at top.sv(367): object "rx" differs only in case from object "RX" in the same scope
-Info (10281): Verilog HDL Declaration information at top.sv(368): object "tx" differs only in case from object "TX" in the same scope
