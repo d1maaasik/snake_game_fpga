@@ -1,0 +1,16 @@
+
+State Machine - |top|snake_game:game_inst|state
+Name state.ST_RESTART state.ST_OVER state.ST_UART state.ST_PLAY state.ST_WAIT state.ST_INIT 
+state.ST_INIT 0 0 0 0 0 0 
+state.ST_WAIT 0 0 0 0 1 1 
+state.ST_PLAY 0 0 0 1 0 1 
+state.ST_UART 0 0 1 0 0 1 
+state.ST_OVER 0 1 0 0 0 1 
+state.ST_RESTART 1 0 0 0 0 1 
+
+State Machine - |top|uart_command_unit:uart_inst|uart_rx:RX|state
+Name state.11 state.10 state.01 state.00 
+state.00 0 0 0 0 
+state.01 0 0 1 1 
+state.10 0 1 0 1 
+state.11 1 0 0 1 

@@ -1,0 +1,1350 @@
+# Reading D:/Study/quartus/modelsim_ase/tcl/vsim/pref.tcl 
+# do Snake_FPGA_run_msim_rtl_verilog.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying D:\Study\quartus\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied D:\Study\quartus\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vlog -vlog01compat -work work +incdir+D:/kyrsach_MP_MK/snake_game {D:/kyrsach_MP_MK/snake_game/hdmi_pll_multi.vo}
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# ** Error: (vlog-7) Failed to open design unit file "D:/kyrsach_MP_MK/snake_game/hdmi_pll_multi.vo" in read mode.
+# 
+# No such file or directory. (errno = ENOENT)
+# ** Error: D:/Study/quartus/modelsim_ase/win32aloem/vlog failed.
+# Error in macro ./Snake_FPGA_run_msim_rtl_verilog.do line 8
+# D:/Study/quartus/modelsim_ase/win32aloem/vlog failed.
+#     while executing
+# "vlog -vlog01compat -work work +incdir+D:/kyrsach_MP_MK/snake_game {D:/kyrsach_MP_MK/snake_game/hdmi_pll_multi.vo}"
+cd D:/kyrsach_MP_MK/snake_game
+# reading D:\Study\quartus\modelsim_ase\win32aloem/../modelsim.ini
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  20:54    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 11.06.2026  16:17             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 11.06.2026  16:16            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  20:54    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 11.06.2026  16:18    <DIR>          output_files
+# 11.06.2026  16:18               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 11.06.2026  16:20             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 10.06.2026  21:07             6 031 tb_snake_game.sv
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 12.06.2026  10:05            73 728 vsim.wlf
+# 12.06.2026  09:52    <DIR>          work
+#               28 файлов        266 850 байт
+#               12 папок  219 152 175 104 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# ERROR: game did not enter ST_PLAY, state=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 119
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:03             6 031 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  20:55                 0 vsim.wlf
+# 17.06.2026  20:54    <DIR>          work
+#               29 файлов        199 153 байт
+#               12 папок  219 152 297 984 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# ERROR: snake did not grow after eating. old_len=1 new_len=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 179
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:12             4 720 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:07                 0 vsim.wlf
+# 17.06.2026  21:06    <DIR>          work
+#               29 файлов        197 842 байт
+#               12 папок  219 153 453 056 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# ** Warning: tb_snake_game.sv(1): (vlog-2638) Bad name or identifier in Verilog compiler directive.  The following text was found where a compiler directive name or macro name was expected.: `.
+# 
+# ** Error: tb_snake_game.sv(1): (vlog-2163) Macro `verilog is undefined.
+# 
+# -- Compiling module tb_snake_game
+# ** Warning: tb_snake_game.sv(185): (vlog-2638) Bad name or identifier in Verilog compiler directive.  The following text was found where a compiler directive name or macro name was expected.: `.
+# 
+# ** Error: tb_snake_game.sv(185): (vlog-2163) Macro `EOF is undefined.
+# 
+# D:/Study/quartus/modelsim_ase/win32aloem/vlog failed.
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# ERROR: snake did not grow after eating. old_len=1 new_len=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 179
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:20             5 242 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:14                 0 vsim.wlf
+# 17.06.2026  21:13    <DIR>          work
+#               29 файлов        198 364 байт
+#               12 папок  219 153 780 736 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# ERROR: snake did not grow after eating old_len=1 new_len=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 242
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:23             5 441 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:20                 0 vsim.wlf
+# 17.06.2026  21:20    <DIR>          work
+#               29 файлов        198 563 байт
+#               12 папок  219 153 772 544 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# ERROR: snake did not grow after eating old_len=1 new_len=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 244
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:31             6 114 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:23                 0 vsim.wlf
+# 17.06.2026  21:23    <DIR>          work
+#               29 файлов        199 236 байт
+#               12 папок  219 153 723 392 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# === FOOD TEST ===
+# Before eating:
+# snake=X,X food=21,10 len=1
+# After moving:
+# snake=X,X food=21,10 len=1 score=0
+# ERROR: snake did not grow after eating old_len=1 new_len=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 268
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:34             4 254 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:32                 0 vsim.wlf
+# 17.06.2026  21:32    <DIR>          work
+#               29 файлов        197 376 байт
+#               12 папок  219 153 735 680 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# ERROR: wall collision failed state=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 228
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:36             4 505 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:34                 0 vsim.wlf
+# 17.06.2026  21:34    <DIR>          work
+#               29 файлов        197 627 байт
+#               12 папок  219 153 883 136 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# === WALL TEST ===
+# Wall test state=1 x=  X y= X
+# ERROR: wall collision failed state=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 233
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:38             4 350 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:37                 0 vsim.wlf
+# 17.06.2026  21:36    <DIR>          work
+#               29 файлов        197 472 байт
+#               12 папок  219 153 522 688 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# === WALL TEST ===
+# Wall test:
+# state=1 len= 1 score=  0
+# ERROR: wall collision failed state=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 228
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:53             4 443 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:39                 0 vsim.wlf
+# 17.06.2026  21:38    <DIR>          work
+#               29 файлов        197 565 байт
+#               12 папок  219 153 829 888 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# ERROR: game did not enter ST_PLAY state=1
+# Break in Module tb_snake_game at tb_snake_game.sv line 111
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  21:55             5 683 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:54                 0 vsim.wlf
+# 17.06.2026  21:53    <DIR>          work
+#               29 файлов        198 805 байт
+#               12 папок  219 153 825 792 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# === WALL TEST ===
+# Wall test:
+# state=4 len= 1 score=  0
+# OK: wall collision causes game over
+# === ALL TESTS PASSED ===
+# Break in Module tb_snake_game at tb_snake_game.sv line 246
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+pwd
+# D:/kyrsach_MP_MK/snake_game
+dir
+#  Том в устройстве D имеет метку Data
+#  Серийный номер тома: 562B-1E42
+# 
+#  Содержимое папки D:\kyrsach_MP_MK\snake_game
+# 
+# 17.06.2026  21:05    <DIR>          .
+# 17.06.2026  19:50    <DIR>          ..
+# 17.06.2026  21:05             3 697 c5_pin_model_dump.txt
+# 06.06.2026  15:08               374 Chain3.cdf
+# 17.06.2026  21:04            71 563 cio_dump_disallowed_lists.echo
+# 17.06.2026  21:06    <DIR>          db
+# 06.06.2026  15:35    <DIR>          hc_output
+# 03.06.2026  17:46    <DIR>          hdmi_pll
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi
+# 06.06.2026  14:33             3 934 hdmi_pll_multi.bsf
+# 06.06.2026  14:33               298 hdmi_pll_multi.cmp
+# 06.06.2026  14:34               497 hdmi_pll_multi.ppf
+# 06.06.2026  14:33             1 195 hdmi_pll_multi.qip
+# 06.06.2026  14:33               583 hdmi_pll_multi.sip
+# 06.06.2026  14:33               205 hdmi_pll_multi.spd
+# 06.06.2026  14:34            15 812 hdmi_pll_multi.v
+# 06.06.2026  14:33    <DIR>          hdmi_pll_multi_sim
+# 03.06.2026  17:46    <DIR>          hdmi_pll_sim
+# 06.06.2026  12:03    <DIR>          incremental_db
+# 17.06.2026  21:06    <DIR>          output_files
+# 17.06.2026  21:05               367 PLLJ_PLLSPE_INFO.txt
+# 03.06.2026  17:26             3 218 README_RUN.md
+# 06.06.2026  12:00    <DIR>          simulation
+# 09.06.2026  22:50            18 745 Snake_FPGA.qar
+# 09.06.2026  22:50               822 Snake_FPGA.qarlog
+# 06.06.2026  15:31             1 315 Snake_FPGA.qpf
+# 17.06.2026  21:03             4 097 Snake_FPGA.qsf
+# 17.06.2026  20:54               996 Snake_FPGA_nativelink_simulation.rpt
+# 17.06.2026  22:00             5 470 tb_snake_game.sv
+# 10.06.2026  21:07             6 031 tb_snake_game.sv.bak
+# 03.06.2026  17:26             1 312 test_pattern.sv
+# 03.06.2026  18:10             3 456 top.qsf.bak
+# 06.06.2026  15:25             5 641 top.qws
+# 06.06.2026  15:13            24 962 top.sv
+# 03.06.2026  17:26            18 251 top.sv.bak
+# 06.06.2026  12:13             1 217 video_timing_640x480.sv
+# 03.06.2026  17:26             1 280 video_timing_640x480.sv.bak
+# 06.06.2026  14:39             1 627 video_timing_multi.sv
+# 06.06.2026  14:18             1 627 video_timing_multi.sv.bak
+# 17.06.2026  21:56                 0 vsim.wlf
+# 17.06.2026  21:56    <DIR>          work
+#               29 файлов        198 592 байт
+#               12 папок  219 153 944 576 байт свободно
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+#  Trace back: invalid command name ".main_pane.wave.interior.cs.body.pw.wf.grid.row0,wave.data"
+#     while executing
+# "$widget index @$x,$y"
+#     (procedure "WaveABar::mouseMotionUpdate" line 19)
+#     invoked from within
+# "WaveABar::mouseMotionUpdate .main_pane.wave.interior.cs.body.pw.wf.grid.row0,wave.data .main_pane.wave.interior.cs.body.pw.wf 544 430"
+#     ("after" script) 
+#    <2: ::tkerror {invalid command name ".main_pane.wave.interior.cs.body.pw.wf.grid.row0,wave.data"} 
+#    <1: ::bgerror {invalid command name ".main_pane.wave.interior.cs.body.pw.wf.grid.row0,wave.data"} 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_left
+add wave /tb_snake_game/btn_down
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+add wave /tb_snake_game/dut/snake_x
+add wave /tb_snake_game/dut/snake_y
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+add wave /tb_snake_game/dut/food_x
+add wave /tb_snake_game/dut/food_y
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# OK: wall collision causes game over
+# === ALL TESTS PASSED ===
+# Break in Module tb_snake_game at tb_snake_game.sv line 239
+cd D:/kyrsach_MP_MK/snake_game
+# Cannot change directory while a simulation is in progress.
+# Use the "quit -sim" command to unload the design first.
+
+vlib work
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+
+vlog -sv top.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module top
+# -- Compiling module button_debounce
+# -- Compiling module snake_game
+# -- Compiling module uart_command_unit
+# -- Compiling module uart_rx
+# -- Compiling module uart_tx
+# 
+# Top level modules:
+# 	top
+vlog -sv tb_snake_game.sv
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module tb_snake_game
+# 
+# Top level modules:
+# 	tb_snake_game
+
+vsim work.tb_snake_game
+# vsim work.tb_snake_game 
+# Loading sv_std.std
+# Loading work.tb_snake_game
+# Loading work.snake_game
+
+add wave /tb_snake_game/clk
+
+add wave /tb_snake_game/btn_reset
+add wave /tb_snake_game/btn_right
+add wave /tb_snake_game/btn_down
+
+add wave /tb_snake_game/dut/state
+add wave /tb_snake_game/dut/dir
+
+add wave /tb_snake_game/dut/snake_x[0]
+# invalid command name "0"
+add wave /tb_snake_game/dut/snake_y[0]
+# invalid command name "0"
+
+add wave /tb_snake_game/dut/snake_len
+add wave /tb_snake_game/dut/score
+
+run -all
+# === snake_game testbench started ===
+# OK: reset initializes length=1 and score=0
+# OK: game enters play mode
+# OK: automatic movement works
+# OK: reverse direction is blocked
+# OK: direction change works
+# OK: wall collision causes game over
+# === ALL TESTS PASSED ===
+# Break in Module tb_snake_game at tb_snake_game.sv line 239
+

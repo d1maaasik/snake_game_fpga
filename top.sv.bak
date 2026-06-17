@@ -1,0 +1,520 @@
+module top (
+    input  wire       CLOCK_50,
+
+    // Push-buttons on Cyclone V GX Starter Kit are active-low.
+    input  wire       KEY0,   // jump
+    input  wire       KEY1,   // start / restart
+    input  wire       KEY2,   // pause, optional
+
+    output wire       HDMI_TX_CLK,
+    output wire       HDMI_TX_HS,
+    output wire       HDMI_TX_VS,
+    output wire       HDMI_TX_DE,
+    output wire [7:0] HDMI_TX_D
+);
+
+    // 50 MHz -> 25 MHz pixel clock. 640x480@60 nominally uses 25.175 MHz,
+    // but 25.000 MHz is accepted by most HDMI/VGA monitors.
+    reg pixel_clk = 1'b0;
+    always @(posedge CLOCK_50) begin
+        pixel_clk <= ~pixel_clk;
+    end
+
+    wire [9:0] x;
+    wire [9:0] y;
+    wire active_video;
+    wire hsync;
+    wire vsync;
+
+    video_timing_640x480 timing_inst (
+        .clk          (pixel_clk),
+        .x            (x),
+        .y            (y),
+        .hsync        (hsync),
+        .vsync        (vsync),
+        .active_video (active_video)
+    );
+
+    wire jump_pressed;
+    wire start_pressed;
+    wire pause_pressed;
+
+    button_debounce #(.CLK_HZ(25000000), .DEBOUNCE_MS(20)) db_jump (
+        .clk(pixel_clk),
+        .button_n(KEY0),
+        .pressed_pulse(jump_pressed)
+    );
+
+    button_debounce #(.CLK_HZ(25000000), .DEBOUNCE_MS(20)) db_start (
+        .clk(pixel_clk),
+        .button_n(KEY1),
+        .pressed_pulse(start_pressed)
+    );
+
+    button_debounce #(.CLK_HZ(25000000), .DEBOUNCE_MS(20)) db_pause (
+        .clk(pixel_clk),
+        .button_n(KEY2),
+        .pressed_pulse(pause_pressed)
+    );
+
+    wire [7:0] red;
+    wire [7:0] green;
+    wire [7:0] blue;
+
+    geometry_dash_game game_inst (
+        .clk(pixel_clk),
+        .x(x),
+        .y(y),
+        .active_video(active_video),
+        .jump_pressed(jump_pressed),
+        .start_pressed(start_pressed),
+        .pause_pressed(pause_pressed),
+        .red(red),
+        .green(green),
+        .blue(blue)
+    );
+
+    assign HDMI_TX_CLK = pixel_clk;
+    assign HDMI_TX_HS  = hsync;
+    assign HDMI_TX_VS  = vsync;
+    assign HDMI_TX_DE  = active_video;
+
+    // Existing pinout in the provided project assigns only HDMI_TX_D[7:0].
+    // RGB332: {R[2:0], G[2:0], B[1:0]}.
+    assign HDMI_TX_D = {red[7:5], green[7:5], blue[7:6]};
+
+endmodule
+
+
+module button_debounce #(
+    parameter integer CLK_HZ = 25000000,
+    parameter integer DEBOUNCE_MS = 20
+)(
+    input  wire clk,
+    input  wire button_n,
+    output reg  pressed_pulse = 1'b0
+);
+    localparam integer COUNT_MAX = (CLK_HZ / 1000) * DEBOUNCE_MS;
+    localparam integer COUNT_W = 19; // enough for 25 MHz * 20 ms = 500000
+    localparam [COUNT_W-1:0] COUNT_LIMIT = COUNT_MAX[COUNT_W-1:0];
+
+    reg sync0 = 1'b1;
+    reg sync1 = 1'b1;
+    reg stable = 1'b1;
+    reg stable_prev = 1'b1;
+    reg [COUNT_W-1:0] cnt = {COUNT_W{1'b0}};
+
+    always @(posedge clk) begin
+        sync0 <= button_n;
+        sync1 <= sync0;
+        pressed_pulse <= 1'b0;
+
+        if (sync1 == stable) begin
+            cnt <= {COUNT_W{1'b0}};
+        end else begin
+            if (cnt == COUNT_LIMIT) begin
+                stable <= sync1;
+                cnt <= {COUNT_W{1'b0}};
+            end else begin
+                cnt <= cnt + {{(COUNT_W-1){1'b0}}, 1'b1};
+            end
+        end
+
+        stable_prev <= stable;
+        if ((stable_prev == 1'b1) && (stable == 1'b0)) begin
+            pressed_pulse <= 1'b1;
+        end
+    end
+endmodule
+
+
+module geometry_dash_game (
+    input  wire       clk,
+    input  wire [9:0] x,
+    input  wire [9:0] y,
+    input  wire       active_video,
+    input  wire       jump_pressed,
+    input  wire       start_pressed,
+    input  wire       pause_pressed,
+    output reg  [7:0] red,
+    output reg  [7:0] green,
+    output reg  [7:0] blue
+);
+    localparam integer SCREEN_W = 640;
+    localparam integer SCREEN_H = 480;
+    localparam integer GROUND_Y = 420;
+    localparam integer PLAYER_X = 104;
+    localparam integer PLAYER_SIZE = 28;
+    localparam integer PLAYER_GROUND_TOP = GROUND_Y - PLAYER_SIZE;
+
+    localparam [1:0] ST_START = 2'd0;
+    localparam [1:0] ST_PLAY  = 2'd1;
+    localparam [1:0] ST_OVER  = 2'd2;
+    localparam [1:0] ST_PAUSE = 2'd3;
+
+    reg [1:0] state = ST_START;
+    reg signed [10:0] player_y = PLAYER_GROUND_TOP[10:0];
+    reg signed [10:0] player_v = 11'sd0;
+
+    reg signed [11:0] obs_x0 = 12'sd660;
+    reg signed [11:0] obs_x1 = 12'sd860;
+    reg signed [11:0] obs_x2 = 12'sd1080;
+    reg signed [11:0] obs_x3 = 12'sd1320;
+    reg [6:0] obs_h0 = 7'd48;
+    reg [6:0] obs_h1 = 7'd64;
+    reg [6:0] obs_h2 = 7'd40;
+    reg [6:0] obs_h3 = 7'd72;
+
+    reg [15:0] score = 16'd0;
+    reg [15:0] best_score = 16'd0;
+    reg [15:0] lfsr = 16'hACE1;
+    reg frame_toggle = 1'b0;
+
+    wire frame_tick = (x == 10'd0) && (y == 10'd0);
+
+    wire signed [11:0] player_left   = PLAYER_X;
+    wire signed [11:0] player_right  = PLAYER_X + PLAYER_SIZE;
+    wire signed [11:0] player_top    = player_y;
+    wire signed [11:0] player_bottom = player_y + PLAYER_SIZE;
+
+    function automatic hit_obstacle;
+        input signed [11:0] ox;
+        input [6:0] oh;
+        reg signed [11:0] left;
+        reg signed [11:0] right;
+        reg signed [11:0] top;
+        reg signed [11:0] bottom;
+        begin
+            left = ox;
+            right = ox + 12'sd26;
+            bottom = GROUND_Y;
+            top = GROUND_Y - oh;
+            hit_obstacle = (player_right > left) && (player_left < right) &&
+                           (player_bottom > top) && (player_top < bottom);
+        end
+    endfunction
+
+    function automatic signed [11:0] respawn_x;
+        input [15:0] rnd;
+        begin
+            respawn_x = 12'sd650 + {6'd0, rnd[5:0]};
+        end
+    endfunction
+
+    function automatic [6:0] respawn_h;
+        input [15:0] rnd;
+        begin
+            respawn_h = 7'd36 + {2'd0, rnd[10:6]}; // 36..67 px
+        end
+    endfunction
+
+    function automatic signed [11:0] current_speed;
+        input [15:0] sc;
+        begin
+            if (sc > 16'd2500) current_speed = 12'sd7;
+            else if (sc > 16'd1500) current_speed = 12'sd6;
+            else if (sc > 16'd700) current_speed = 12'sd5;
+            else current_speed = 12'sd4;
+        end
+    endfunction
+
+    task automatic reset_game;
+        begin
+            player_y <= PLAYER_GROUND_TOP[10:0];
+            player_v <= 11'sd0;
+            obs_x0 <= 12'sd660;
+            obs_x1 <= 12'sd860;
+            obs_x2 <= 12'sd1080;
+            obs_x3 <= 12'sd1320;
+            obs_h0 <= 7'd48;
+            obs_h1 <= 7'd64;
+            obs_h2 <= 7'd40;
+            obs_h3 <= 7'd72;
+            score <= 16'd0;
+            lfsr <= 16'hACE1;
+            frame_toggle <= 1'b0;
+        end
+    endtask
+
+    always @(posedge clk) begin
+        if (frame_tick) begin
+            lfsr <= {lfsr[14:0], lfsr[15] ^ lfsr[13] ^ lfsr[12] ^ lfsr[10]};
+            frame_toggle <= ~frame_toggle;
+
+            case (state)
+                ST_START: begin
+                    reset_game();
+                    if (start_pressed || jump_pressed)
+                        state <= ST_PLAY;
+                end
+
+                ST_PLAY: begin
+                    if (pause_pressed) begin
+                        state <= ST_PAUSE;
+                    end else begin
+                        if ((jump_pressed) && (player_y >= PLAYER_GROUND_TOP))
+                            player_v <= -11'sd15;
+                        else if (player_y < PLAYER_GROUND_TOP)
+                            player_v <= player_v + 11'sd1;
+                        else
+                            player_v <= 11'sd0;
+
+                        if (player_y + player_v >= PLAYER_GROUND_TOP) begin
+                            player_y <= PLAYER_GROUND_TOP[10:0];
+                        end else if (player_y + player_v < 11'sd80) begin
+                            player_y <= 11'sd80;
+                            player_v <= 11'sd0;
+                        end else begin
+                            player_y <= player_y + player_v;
+                        end
+
+                        score <= score + 16'd1;
+
+                        if (obs_x0 < -12'sd32) begin
+                            obs_x0 <= respawn_x(lfsr) + 12'sd0;
+                            obs_h0 <= respawn_h(lfsr);
+                        end else obs_x0 <= obs_x0 - current_speed(score);
+
+                        if (obs_x1 < -12'sd32) begin
+                            obs_x1 <= respawn_x({lfsr[7:0], lfsr[15:8]}) + 12'sd140;
+                            obs_h1 <= respawn_h({lfsr[8:0], lfsr[15:9]});
+                        end else obs_x1 <= obs_x1 - current_speed(score);
+
+                        if (obs_x2 < -12'sd32) begin
+                            obs_x2 <= respawn_x({lfsr[3:0], lfsr[15:4]}) + 12'sd260;
+                            obs_h2 <= respawn_h({lfsr[5:0], lfsr[15:6]});
+                        end else obs_x2 <= obs_x2 - current_speed(score);
+
+                        if (obs_x3 < -12'sd32) begin
+                            obs_x3 <= respawn_x({lfsr[11:0], lfsr[15:12]}) + 12'sd380;
+                            obs_h3 <= respawn_h({lfsr[2:0], lfsr[15:3]});
+                        end else obs_x3 <= obs_x3 - current_speed(score);
+
+                        if (hit_obstacle(obs_x0, obs_h0) || hit_obstacle(obs_x1, obs_h1) ||
+                            hit_obstacle(obs_x2, obs_h2) || hit_obstacle(obs_x3, obs_h3)) begin
+                            state <= ST_OVER;
+                            if (score > best_score)
+                                best_score <= score;
+                        end
+                    end
+                end
+
+                ST_PAUSE: begin
+                    if (pause_pressed)
+                        state <= ST_PLAY;
+                    if (start_pressed) begin
+                        reset_game();
+                        state <= ST_START;
+                    end
+                end
+
+                default: begin // ST_OVER
+                    if (start_pressed || jump_pressed) begin
+                        reset_game();
+                        state <= ST_PLAY;
+                    end
+                end
+            endcase
+        end
+    end
+
+    wire on_ground = (active_video && (y >= GROUND_Y) && (y < GROUND_Y + 10'd6));
+    wire in_player = active_video &&
+                     (x >= PLAYER_X) && (x < PLAYER_X + PLAYER_SIZE) &&
+                     (y >= player_y[9:0]) && (y < player_y[9:0] + PLAYER_SIZE[9:0]);
+
+    wire obs0 = obstacle_pixel(x, y, obs_x0, obs_h0);
+    wire obs1 = obstacle_pixel(x, y, obs_x1, obs_h1);
+    wire obs2 = obstacle_pixel(x, y, obs_x2, obs_h2);
+    wire obs3 = obstacle_pixel(x, y, obs_x3, obs_h3);
+
+    wire [3:0] d0 = score[3:0];
+    wire [3:0] d1 = score[7:4];
+    wire [3:0] d2 = score[11:8];
+    wire [3:0] d3 = score[15:12];
+
+    wire score_pix = sevenseg_digit_pixel(x, y, 580, 18, d0) |
+                     sevenseg_digit_pixel(x, y, 548, 18, d1) |
+                     sevenseg_digit_pixel(x, y, 516, 18, d2) |
+                     sevenseg_digit_pixel(x, y, 484, 18, d3);
+
+    wire start_text = text_start_pixel(x, y);
+    wire over_text  = text_over_pixel(x, y);
+    wire pause_text = text_pause_pixel(x, y);
+
+    always @(*) begin
+        if (!active_video) begin
+            red = 8'h00; green = 8'h00; blue = 8'h00;
+        end else begin
+            // sky/background
+            red = 8'h28; green = 8'h30; blue = 8'h48;
+
+            if (y > GROUND_Y) begin
+                red = 8'h38; green = 8'h30; blue = 8'h28;
+            end
+
+            if (((x + score[7:0]) & 10'h03F) == 10'd0 && y < GROUND_Y) begin
+                red = 8'h35; green = 8'h3C; blue = 8'h58;
+            end
+
+            if (on_ground) begin
+                red = 8'h40; green = 8'hE0; blue = 8'h80;
+            end
+
+            if (obs0 || obs1 || obs2 || obs3) begin
+                red = 8'hFF; green = 8'h40; blue = 8'h40;
+            end
+
+            if (in_player) begin
+                red = 8'hFF; green = 8'hD0; blue = 8'h20;
+            end
+
+            if (score_pix) begin
+                red = 8'hF8; green = 8'hF8; blue = 8'hF8;
+            end
+
+            if (state == ST_START) begin
+                if (start_text || ((x > 160) && (x < 480) && (y > 250) && (y < 256))) begin
+                    red = 8'hF8; green = 8'hF8; blue = 8'hF8;
+                end
+            end
+
+            if (state == ST_OVER) begin
+                if ((x > 0) && (x < SCREEN_W) && (y > 0) && (y < SCREEN_H) && frame_toggle) begin
+                    red = red >> 1;
+                    green = green >> 2;
+                    blue = blue >> 2;
+                end
+                if (over_text) begin
+                    red = 8'hF8; green = 8'hF8; blue = 8'hF8;
+                end
+            end
+
+            if (state == ST_PAUSE) begin
+                if (pause_text) begin
+                    red = 8'hF8; green = 8'hF8; blue = 8'hF8;
+                end
+            end
+        end
+    end
+
+    function automatic obstacle_pixel;
+        input [9:0] px;
+        input [9:0] py;
+        input signed [11:0] ox;
+        input [6:0] oh;
+        reg signed [11:0] sx;
+        reg [9:0] top;
+        begin
+            sx = {2'b00, px};
+            top = GROUND_Y[9:0] - {3'b000, oh};
+            // Triangle obstacle: 26 px base, variable height.
+            obstacle_pixel = active_video && (sx >= ox) && (sx < ox + 12'sd26) &&
+                             (py >= top) && (py < GROUND_Y[9:0]) &&
+                             ((py - top) >= (((sx - ox) < 12'sd13) ?
+                                 ((12'sd13 - (sx - ox)) << 1) :
+                                 (((sx - ox) - 12'sd13) << 1)));
+        end
+    endfunction
+
+    function automatic rect;
+        input [9:0] px;
+        input [9:0] py;
+        input integer rx;
+        input integer ry;
+        input integer rw;
+        input integer rh;
+        begin
+            rect = (px >= rx) && (px < rx + rw) && (py >= ry) && (py < ry + rh);
+        end
+    endfunction
+
+    function automatic sevenseg_digit_pixel;
+        input [9:0] px;
+        input [9:0] py;
+        input integer dx;
+        input integer dy;
+        input [3:0] digit;
+        reg [6:0] seg;
+        begin
+            case (digit)
+                4'h0: seg = 7'b1111110;
+                4'h1: seg = 7'b0110000;
+                4'h2: seg = 7'b1101101;
+                4'h3: seg = 7'b1111001;
+                4'h4: seg = 7'b0110011;
+                4'h5: seg = 7'b1011011;
+                4'h6: seg = 7'b1011111;
+                4'h7: seg = 7'b1110000;
+                4'h8: seg = 7'b1111111;
+                default: seg = 7'b1111011;
+            endcase
+            sevenseg_digit_pixel =
+                (seg[6] && rect(px, py, dx+4,  dy,    18, 4)) |
+                (seg[5] && rect(px, py, dx,    dy+4,  4, 18)) |
+                (seg[4] && rect(px, py, dx+22, dy+4,  4, 18)) |
+                (seg[3] && rect(px, py, dx+4,  dy+22, 18, 4)) |
+                (seg[2] && rect(px, py, dx,    dy+26, 4, 18)) |
+                (seg[1] && rect(px, py, dx+22, dy+26, 4, 18)) |
+                (seg[0] && rect(px, py, dx+4,  dy+44, 18, 4));
+        end
+    endfunction
+
+    // Simple block lettering made from rectangles. It is intentionally coarse,
+    // so it synthesizes to combinational logic and needs no frame buffer/font ROM.
+    function automatic text_start_pixel;
+        input [9:0] px;
+        input [9:0] py;
+        begin
+            text_start_pixel =
+                // S
+                rect(px,py,150,150,40,8)|rect(px,py,150,150,8,32)|rect(px,py,150,182,40,8)|rect(px,py,182,182,8,32)|rect(px,py,150,214,40,8)|
+                // T
+                rect(px,py,205,150,44,8)|rect(px,py,223,150,8,72)|
+                // A
+                rect(px,py,265,158,8,64)|rect(px,py,297,158,8,64)|rect(px,py,273,150,24,8)|rect(px,py,273,184,24,8)|
+                // R
+                rect(px,py,320,150,8,72)|rect(px,py,328,150,32,8)|rect(px,py,352,158,8,26)|rect(px,py,328,184,32,8)|rect(px,py,344,192,8,14)|rect(px,py,352,206,8,16)|
+                // T
+                rect(px,py,375,150,44,8)|rect(px,py,393,150,8,72);
+        end
+    endfunction
+
+    function automatic text_over_pixel;
+        input [9:0] px;
+        input [9:0] py;
+        begin
+            text_over_pixel =
+                // G
+                rect(px,py,110,150,40,8)|rect(px,py,110,150,8,72)|rect(px,py,110,214,40,8)|rect(px,py,142,184,8,38)|rect(px,py,130,184,20,8)|
+                // A
+                rect(px,py,165,158,8,64)|rect(px,py,197,158,8,64)|rect(px,py,173,150,24,8)|rect(px,py,173,184,24,8)|
+                // M
+                rect(px,py,220,150,8,72)|rect(px,py,260,150,8,72)|rect(px,py,232,162,8,22)|rect(px,py,248,162,8,22)|
+                // E
+                rect(px,py,285,150,8,72)|rect(px,py,293,150,36,8)|rect(px,py,293,184,30,8)|rect(px,py,293,214,36,8)|
+                // O
+                rect(px,py,350,150,40,8)|rect(px,py,350,214,40,8)|rect(px,py,350,150,8,72)|rect(px,py,382,150,8,72)|
+                // V
+                rect(px,py,405,150,8,52)|rect(px,py,437,150,8,52)|rect(px,py,413,202,8,12)|rect(px,py,429,202,8,12)|rect(px,py,421,214,8,8)|
+                // E
+                rect(px,py,460,150,8,72)|rect(px,py,468,150,36,8)|rect(px,py,468,184,30,8)|rect(px,py,468,214,36,8)|
+                // R
+                rect(px,py,520,150,8,72)|rect(px,py,528,150,32,8)|rect(px,py,552,158,8,26)|rect(px,py,528,184,32,8)|rect(px,py,544,192,8,14)|rect(px,py,552,206,8,16);
+        end
+    endfunction
+
+    function automatic text_pause_pixel;
+        input [9:0] px;
+        input [9:0] py;
+        begin
+            text_pause_pixel =
+                // PAUSE
+                rect(px,py,200,150,8,72)|rect(px,py,208,150,32,8)|rect(px,py,232,158,8,28)|rect(px,py,208,186,32,8)|
+                rect(px,py,255,158,8,64)|rect(px,py,287,158,8,64)|rect(px,py,263,150,24,8)|rect(px,py,263,184,24,8)|
+                rect(px,py,310,150,8,64)|rect(px,py,342,150,8,64)|rect(px,py,318,214,24,8)|
+                rect(px,py,365,150,40,8)|rect(px,py,365,150,8,32)|rect(px,py,365,182,40,8)|rect(px,py,397,182,8,32)|rect(px,py,365,214,40,8)|
+                rect(px,py,420,150,8,72)|rect(px,py,428,150,36,8)|rect(px,py,428,184,30,8)|rect(px,py,428,214,36,8);
+        end
+    endfunction
+endmodule
